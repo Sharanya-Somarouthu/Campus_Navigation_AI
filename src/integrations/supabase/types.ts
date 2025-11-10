@@ -14,7 +14,197 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      campus_locations: {
+        Row: {
+          amenities: string[] | null
+          building: string | null
+          created_at: string
+          description: string | null
+          floor: string | null
+          id: string
+          latitude: number
+          longitude: number
+          name: string
+          operating_hours: string | null
+          type: string
+        }
+        Insert: {
+          amenities?: string[] | null
+          building?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          latitude: number
+          longitude: number
+          name: string
+          operating_hours?: string | null
+          type: string
+        }
+        Update: {
+          amenities?: string[] | null
+          building?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          latitude?: number
+          longitude?: number
+          name?: string
+          operating_hours?: string | null
+          type?: string
+        }
+        Relationships: []
+      }
+      chat_history: {
+        Row: {
+          context: Json | null
+          created_at: string
+          id: string
+          message: string
+          response: string
+          user_id: string
+        }
+        Insert: {
+          context?: Json | null
+          created_at?: string
+          id?: string
+          message: string
+          response: string
+          user_id: string
+        }
+        Update: {
+          context?: Json | null
+          created_at?: string
+          id?: string
+          message?: string
+          response?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      departments: {
+        Row: {
+          building: string
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string
+          description: string | null
+          floor: string | null
+          id: string
+          latitude: number | null
+          longitude: number | null
+          name: string
+          room_number: string | null
+        }
+        Insert: {
+          building: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          room_number?: string | null
+        }
+        Update: {
+          building?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          room_number?: string | null
+        }
+        Relationships: []
+      }
+      events: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          end_time: string
+          id: string
+          location: string
+          location_id: string | null
+          organizer: string | null
+          registration_link: string | null
+          start_time: string
+          title: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          end_time: string
+          id?: string
+          location: string
+          location_id?: string | null
+          organizer?: string | null
+          registration_link?: string | null
+          start_time: string
+          title: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          end_time?: string
+          id?: string
+          location?: string
+          location_id?: string | null
+          organizer?: string | null
+          registration_link?: string | null
+          start_time?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          favorite_locations: string[] | null
+          full_name: string | null
+          id: string
+          student_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          favorite_locations?: string[] | null
+          full_name?: string | null
+          id: string
+          student_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          favorite_locations?: string[] | null
+          full_name?: string | null
+          id?: string
+          student_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
